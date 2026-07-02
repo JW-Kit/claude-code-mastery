@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>홍길동 - 개발자 포트폴리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c3d66'
+                        }
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    },
+                    animation: {
+                        fadeIn: 'fadeIn 0.6s ease-out'
+                    }
+                }
+            },
+            darkMode: 'class'
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- 헤더 네비게이션 -->
+    <header class="sticky top-0 z-50 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- 로고/이름 -->
+            <a href="#home" class="text-2xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 bg-clip-text text-transparent">
+                홍길동
+            </a>
+
+            <!-- 데스크톱 네비게이션 -->
+            <nav class="hidden md:flex gap-8">
+                <a href="#about" class="nav-link text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">소개</a>
+                <a href="#skills" class="nav-link text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">기술스택</a>
+                <a href="#projects" class="nav-link text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">프로젝트</a>
+                <a href="#contact" class="nav-link text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">연락처</a>
+            </nav>
+
+            <!-- 다크모드 토글 및 모바일 메뉴 버튼 -->
+            <div class="flex items-center gap-4">
+                <button id="darkModeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+                    <span class="hidden dark:inline">☀️</span>
+                    <span class="dark:hidden">🌙</span>
+                </button>
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 모바일 메뉴 -->
+        <nav id="mobileMenu" class="hidden md:hidden bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#about" class="nav-link block py-2 text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400">소개</a>
+                <a href="#skills" class="nav-link block py-2 text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400">기술스택</a>
+                <a href="#projects" class="nav-link block py-2 text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400">프로젝트</a>
+                <a href="#contact" class="nav-link block py-2 text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400">연락처</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-purple-50 to-emerald-50 dark:from-gray-800 dark:via-gray-900 dark:to-gray-800 px-4">
+        <div class="text-center max-w-4xl mx-auto animate-fadeIn">
+            <p class="text-lg text-purple-600 dark:text-purple-400 mb-4 font-semibold">안녕하세요 👋</p>
+            <h1 class="text-5xl sm:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 bg-clip-text text-transparent">
+                홍길동
+            </h1>
+            <p class="text-2xl sm:text-3xl text-gray-600 dark:text-gray-300 mb-6">수강생</p>
+            <p class="text-xl text-gray-600 dark:text-gray-400 mb-8">클로드코드 연습 중</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#projects" class="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:shadow-lg hover:scale-105 transition-all">
+                    프로젝트 보기
+                </a>
+                <a href="#contact" class="px-8 py-3 bg-emerald-500 text-white font-semibold rounded-lg hover:shadow-lg hover:scale-105 transition-all">
+                    연락하기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 소개 섹션 -->
+    <section id="about" class="py-20 px-4 bg-white dark:bg-gray-900">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-8 text-center bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 bg-clip-text text-transparent">
+                소개
+            </h2>
+            <div class="prose dark:prose-invert max-w-none">
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
+                    안녕하세요! 저는 현재 클로드코드를 통해 웹 개발을 배우고 있는 수강생입니다.
+                    HTML, CSS, JavaScript 그리고 TailwindCSS를 활용하여 현대적이고 반응형인 웹사이트를 만드는 데 열정을 가지고 있습니다.
+                </p>
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
+                    클로드코드 연습을 통해 매일 새로운 것을 배우고 있으며, 실제 프로젝트를 만들면서
+                    실무 경험을 쌓고 있습니다. 깔끔한 코드와 사용자 경험을 최우선으로 생각합니다.
+                </p>
+                <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                    이 포트폴리오 사이트도 클로드코드의 도움으로 직접 만들었습니다.
+                    계속해서 성장하는 개발자가 되기 위해 노력하고 있습니다! 🚀
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 기술 스택 섹션 -->
+    <section id="skills" class="py-20 px-4 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 bg-clip-text text-transparent">
+                기술 스택
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Claude Code 기술 카드 -->
+                <div class="p-6 bg-white dark:bg-gray-700 rounded-lg border-2 border-transparent hover:border-emerald-500 transition-all hover:shadow-lg">
+                    <div class="text-4xl mb-3">💻</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">Claude Code</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        AI 기반 웹 개발 도구를 사용한 현대적인 웹사이트 개발
+                    </p>
+                </div>
+
+                <!-- HTML/CSS -->
+                <div class="p-6 bg-white dark:bg-gray-700 rounded-lg border-2 border-transparent hover:border-emerald-500 transition-all hover:shadow-lg">
+                    <div class="text-4xl mb-3">🎨</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">HTML & CSS</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        시맨틱 마크업과 반응형 레이아웃 구현
+                    </p>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="p-6 bg-white dark:bg-gray-700 rounded-lg border-2 border-transparent hover:border-emerald-500 transition-all hover:shadow-lg">
+                    <div class="text-4xl mb-3">⚡</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">JavaScript</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        인터랙티브한 웹 기능 구현
+                    </p>
+                </div>
+
+                <!-- TailwindCSS -->
+                <div class="p-6 bg-white dark:bg-gray-700 rounded-lg border-2 border-transparent hover:border-emerald-500 transition-all hover:shadow-lg">
+                    <div class="text-4xl mb-3">🎯</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">TailwindCSS</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        유틸리티-퍼스트 CSS 프레임워크
+                    </p>
+                </div>
+
+                <!-- 반응형 디자인 -->
+                <div class="p-6 bg-white dark:bg-gray-700 rounded-lg border-2 border-transparent hover:border-emerald-500 transition-all hover:shadow-lg">
+                    <div class="text-4xl mb-3">📱</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">반응형 디자인</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        모든 기기에서 완벽하게 작동하는 웹사이트
+                    </p>
+                </div>
+
+                <!-- Git/버전 관리 -->
+                <div class="p-6 bg-white dark:bg-gray-700 rounded-lg border-2 border-transparent hover:border-emerald-500 transition-all hover:shadow-lg">
+                    <div class="text-4xl mb-3">📚</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">버전 관리</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Git을 통한 코드 관리 및 협업
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 프로젝트 섹션 -->
+    <section id="projects" class="py-20 px-4 bg-white dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 bg-clip-text text-transparent">
+                프로젝트
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 프로젝트 카드 1 -->
+                <div class="group bg-white dark:bg-gray-800 rounded-lg overflow-hidden border-2 border-gray-200 dark:border-gray-700 hover:border-emerald-500 hover:shadow-xl transition-all hover:scale-105">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-purple-400 dark:from-blue-600 dark:to-purple-600 flex items-center justify-center">
+                        <span class="text-5xl">🌐</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">개발자 포트폴리오</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            반응형 개발자 포트폴리오 웹사이트. HTML, CSS, JavaScript와 TailwindCSS로 구현했습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 text-sm rounded-full">HTML5</span>
+                            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 text-sm rounded-full">CSS3</span>
+                            <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-sm rounded-full">JavaScript</span>
+                        </div>
+                        <a href="#" class="inline-block px-4 py-2 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-600 transition-colors">
+                            보러가기 →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 카드 2 -->
+                <div class="group bg-white dark:bg-gray-800 rounded-lg overflow-hidden border-2 border-gray-200 dark:border-gray-700 hover:border-emerald-500 hover:shadow-xl transition-all hover:scale-105">
+                    <div class="h-48 bg-gradient-to-br from-emerald-400 to-green-400 dark:from-emerald-600 dark:to-green-600 flex items-center justify-center">
+                        <span class="text-5xl">📱</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">클로드코드 학습 실습</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Claude Code의 다양한 기능을 활용하여 만든 학습 프로젝트입니다. UI/UX 개선에 중점을 두었습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 text-sm rounded-full">TailwindCSS</span>
+                            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 text-sm rounded-full">반응형</span>
+                            <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-sm rounded-full">다크모드</span>
+                        </div>
+                        <a href="#" class="inline-block px-4 py-2 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-600 transition-colors">
+                            보러가기 →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 카드 3 -->
+                <div class="group bg-white dark:bg-gray-800 rounded-lg overflow-hidden border-2 border-gray-200 dark:border-gray-700 hover:border-emerald-500 hover:shadow-xl transition-all hover:scale-105">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-400 dark:from-purple-600 dark:to-pink-600 flex items-center justify-center">
+                        <span class="text-5xl">🎯</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">웹 개발 스킬 프로젝트</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            기본적인 웹 개발 스킬을 연습하고 발전시키기 위해 만든 프로젝트입니다. 계속 진화 중입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 text-sm rounded-full">JavaScript</span>
+                            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 text-sm rounded-full">Interactivity</span>
+                            <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-sm rounded-full">인증</span>
+                        </div>
+                        <a href="#" class="inline-block px-4 py-2 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-600 transition-colors">
+                            보러가기 →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 연락처 섹션 -->
+    <section id="contact" class="py-20 px-4 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 bg-clip-text text-transparent">
+                연락하기
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
+                <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="group p-8 bg-white dark:bg-gray-700 rounded-lg border-2 border-gray-200 dark:border-gray-600 hover:border-emerald-500 hover:shadow-lg transition-all hover:scale-105">
+                    <div class="flex items-center gap-4">
+                        <div class="text-5xl">💬</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                                Claude AI
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-400">
+                                Claude.ai에서 연락할 수 있습니다. 클릭해서 방문하세요!
+                            </p>
+                        </div>
+                        <div class="ml-auto text-2xl group-hover:translate-x-2 transition-transform">
+                            →
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="text-center mt-12">
+                <p class="text-gray-600 dark:text-gray-400">
+                    언제든지 연락주세요. 협업이나 피드백을 환영합니다! 😊
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-gray-900 dark:bg-black text-white py-8 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-400">
+                © 2026 홍길동 포트폴리오. 클로드코드와 함께 만들었습니다.
+            </p>
+            <p class="text-gray-500 text-sm mt-2">
+                Designed with ❤️ by 홍길동
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
